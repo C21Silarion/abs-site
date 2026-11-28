@@ -56,6 +56,7 @@ function LangueMultiSelect({ value, onChange }: { value: string; onChange: (v: s
 const ROLE_LABELS: Record<RoleFamille, string> = {
   parent: "Adulte (référent·e)",
   conjoint: "Conjoint·e",
+  proche: "Proche (grand-parent, frère/sœur, ami·e…)",
   enfant: "Enfant",
   mna: "Mineur non accompagné (MNA)",
 };
