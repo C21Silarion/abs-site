@@ -239,11 +239,11 @@ export const projets: Projet[] = [
     cta: "Soutenir",
   },
   {
-    titre: "Régularisation d'Aminata",
-    desc: "Soutenir Aminata dans ses démarches de régularisation.",
-    image: "/projets/aminnata-process.jpg",
-    cta: "Projet financé !",
-    funded: true,
+    titre: "Un titre de séjour pour Fallone",
+    desc: "Aider une jeune maman à payer les timbres fiscaux de son titre de séjour, indispensable pour garder son emploi et construire l'avenir de sa fille.",
+    href: `${HELLOASSO_ORG}/collectes/soutenons-fallone-dans-sa-demarche-de-regularisation`,
+    image: "/projets/fallone-process.jpg",
+    cta: "Soutenir",
   },
   {
     titre: "Appartement pour Kathuna et Lana",
