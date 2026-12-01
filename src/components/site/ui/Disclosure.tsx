@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { FormToneContext, type FormTone } from "@/components/site/form/tone";
 import {
@@ -35,8 +35,13 @@ type PcSummaryStyle = CSSProperties & {
  * coins) via les variables CSS `--pc-clip-open`/`--pc-clip-closed` posées ici
  * et lues par la règle `details[open] > .pc-summary` dans index.css (pas de
  * JS : la bascule suit l'attribut natif `open`).
+ *
+ * Lien profond : avec `id`, une URL `/#<id>` (au chargement ou via
+ * `hashchange`) déplie l'accordéon, y fait défiler la page et place le
+ * curseur dans le premier champ — pour partager un formulaire « prêt à remplir ».
  */
 export function Disclosure({
+  id,
   titre,
   hint,
   quiet = false,
@@ -45,6 +50,8 @@ export function Disclosure({
   cornerSeed = 1,
   children,
 }: {
+  /** Ancre de lien profond (`/#<id>`) : ouvre, défile et focalise le 1er champ. */
+  id?: string;
   titre: string;
   hint?: string;
   quiet?: boolean;
@@ -54,6 +61,27 @@ export function Disclosure({
   cornerSeed?: number;
   children: React.ReactNode;
 }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (!id) return;
+    const ouvrirSiCible = () => {
+      const el = ref.current;
+      if (!el || window.location.hash !== `#${id}`) return;
+      el.open = true;
+      // Laisser le contenu déplié se mettre en page avant de défiler.
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.querySelector<HTMLElement>(
+          'input:not([type="hidden"]):not([tabindex="-1"]), textarea, select',
+        )?.focus({ preventScroll: true });
+      });
+    };
+    ouvrirSiCible();
+    window.addEventListener("hashchange", ouvrirSiCible);
+    return () => window.removeEventListener("hashchange", ouvrirSiCible);
+  }, [id]);
+
   const size = quiet ? 10 : 16;
   const outerCorners = cornerSet(cornerSeed, size);
   const innerCorners = insetCorners(outerCorners, 1);
@@ -80,7 +108,7 @@ export function Disclosure({
 
   if (quiet) {
     return (
-      <details className="group bg-lavande/40" style={outerStyle} open={defaultOpen}>
+      <details ref={ref} id={id} className="group scroll-mt-20 bg-lavande/40" style={outerStyle} open={defaultOpen}>
         <summary
           style={summaryStyle}
           className="pc-summary flex cursor-pointer list-none items-center justify-between gap-3 bg-peach/50 px-5 py-3.5 text-base font-semibold text-aubergine transition-colors marker:content-['']"
@@ -98,7 +126,7 @@ export function Disclosure({
   const aubergine = tone === "aubergine";
 
   return (
-    <details className={cn("group", aubergine ? "bg-aubergine" : "bg-border")} style={outerStyle} open={defaultOpen}>
+    <details ref={ref} id={id} className={cn("group scroll-mt-20", aubergine ? "bg-aubergine" : "bg-border")} style={outerStyle} open={defaultOpen}>
       <summary
         style={summaryStyle}
         className={cn(
