@@ -151,6 +151,12 @@ export function DateField({
             selected={selectedDate}
             defaultMonth={selectedDate ?? new Date()}
             captionLayout="dropdown"
+            // Par défaut, react-day-picker borne la liste des années à l'année
+            // en cours (pensé pour des dates de naissance) : impossible alors de
+            // choisir une disponibilité l'an prochain. On ouvre −100 / +2 ans
+            // (le champ sert aussi aux dates de naissance de /orienter).
+            startMonth={new Date(new Date().getFullYear() - 100, 0)}
+            endMonth={new Date(new Date().getFullYear() + 2, 11)}
             locale={fr}
             onSelect={(date) => {
               if (!date) return;
