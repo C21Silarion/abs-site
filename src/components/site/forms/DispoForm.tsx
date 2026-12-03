@@ -163,10 +163,10 @@ export function DispoForm() {
           )}
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Disponible à partir du" htmlFor={`d-${p.debut}`}>
-              <DateField id={`d-${p.debut}`} value={dates[p.debut]} onChange={(v) => setDate(p.debut, v)} />
+              <DateField id={`d-${p.debut}`} anneesPassees={0} value={dates[p.debut]} onChange={(v) => setDate(p.debut, v)} />
             </Field>
             <Field label="Jusqu'au" htmlFor={`d-${p.fin}`}>
-              <DateField id={`d-${p.fin}`} value={dates[p.fin]} onChange={(v) => setDate(p.fin, v)} />
+              <DateField id={`d-${p.fin}`} anneesPassees={0} value={dates[p.fin]} onChange={(v) => setDate(p.fin, v)} />
             </Field>
           </div>
         </div>

@@ -90,15 +90,22 @@ function isoToDate(iso: string): Date | undefined {
  * Champ date au format français : saisie texte jj/mm/aaaa + calendrier
  * (react-day-picker, locale fr) dans un Popover — identique à l'outil interne.
  * Valeur interne "yyyy-MM-dd".
+ *
+ * `anneesPassees` : nombre d'années avant l'année en cours proposées dans la
+ * liste déroulante du calendrier (100 par défaut, pour les dates de naissance ;
+ * 0 pour une date à venir comme une disponibilité). La liste va toujours
+ * jusqu'à l'année en cours + 2. La saisie au clavier n'est pas bornée.
  */
 export function DateField({
   value,
   onChange,
   className,
+  anneesPassees = 100,
   ...props
 }: {
   value: string;
   onChange: (v: string) => void;
+  anneesPassees?: number;
 } & Omit<React.ComponentProps<"input">, "value" | "onChange" | "type">) {
   const tone = useFormTone();
   const [local, setLocal] = useState(() => isoToDisplay(value));
@@ -153,9 +160,9 @@ export function DateField({
             captionLayout="dropdown"
             // Par défaut, react-day-picker borne la liste des années à l'année
             // en cours (pensé pour des dates de naissance) : impossible alors de
-            // choisir une disponibilité l'an prochain. On ouvre −100 / +2 ans
-            // (le champ sert aussi aux dates de naissance de /orienter).
-            startMonth={new Date(new Date().getFullYear() - 100, 0)}
+            // choisir une disponibilité l'an prochain. On borne explicitement
+            // de −anneesPassees à +2 ans.
+            startMonth={new Date(new Date().getFullYear() - anneesPassees, 0)}
             endMonth={new Date(new Date().getFullYear() + 2, 11)}
             locale={fr}
             onSelect={(date) => {
