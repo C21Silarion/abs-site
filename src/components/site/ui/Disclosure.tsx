@@ -65,21 +65,31 @@ export function Disclosure({
 
   useEffect(() => {
     if (!id) return;
-    const ouvrirSiCible = () => {
+    let annule = false;
+    const ouvrirSiCible = (behavior: ScrollBehavior) => {
       const el = ref.current;
-      if (!el || window.location.hash !== `#${id}`) return;
+      if (annule || !el || window.location.hash !== `#${id}`) return;
       el.open = true;
       // Laisser le contenu déplié se mettre en page avant de défiler.
       requestAnimationFrame(() => {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior, block: "start" });
         el.querySelector<HTMLElement>(
           'input:not([type="hidden"]):not([tabindex="-1"]), textarea, select',
         )?.focus({ preventScroll: true });
       });
     };
-    ouvrirSiCible();
-    window.addEventListener("hashchange", ouvrirSiCible);
-    return () => window.removeEventListener("hashchange", ouvrirSiCible);
+    // Au chargement, la page se réagence encore (polices, décor) : un défilement
+    // calculé trop tôt s'arrête à côté. On attend les polices, défilement immédiat.
+    if (ref.current && window.location.hash === `#${id}`) {
+      ref.current.open = true;
+      document.fonts.ready.then(() => ouvrirSiCible("auto"));
+    }
+    const surHashChange = () => ouvrirSiCible("smooth");
+    window.addEventListener("hashchange", surHashChange);
+    return () => {
+      annule = true;
+      window.removeEventListener("hashchange", surHashChange);
+    };
   }, [id]);
 
   const size = quiet ? 10 : 16;
