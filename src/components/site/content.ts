@@ -45,7 +45,7 @@ export const solidariteExiles = {
 export const chiffres: { valeur: string; label: string; key?: string }[] = [
   { valeur: "26", label: "personnes actuellement hébergées", key: "personnesHebergees.total" },
   { valeur: "17", label: "hébergeur·euse·s mobilisé·e·s", key: "hebergeursOccupes" },
-  { valeur: "1 200+", label: "nuitées* offertes cette année", key: "parAnnee.$year.nuitees" },
+  { valeur: "1 200+", label: "nuitées* offertes ces 12 derniers mois", key: "nuitees12Mois" },
 ];
 
 export type Etape = { numero: string; titre: string; texte: string };

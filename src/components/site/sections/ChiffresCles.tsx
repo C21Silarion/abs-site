@@ -25,16 +25,11 @@ const STROKE_STYLE: React.CSSProperties = {
   color: "transparent",
 };
 
-/**
- * Résout un chemin pointé (« total.personnesAccueillies.total ») dans le payload.
- * `$year` dans le chemin est remplacé par l'année courante (ex. « parAnnee.$year.nuitees »)
- * pour un chiffre borné à l'année en cours plutôt que cumulé depuis le début.
- */
+/** Résout un chemin pointé (« total.personnesAccueillies.total ») dans le payload. */
 function resolveValeur(stats: PublicStats | null, key?: string): number | null {
   if (!stats || !key) return null;
-  const path = key.replace("$year", String(new Date().getFullYear()));
   let cur: unknown = stats;
-  for (const part of path.split(".")) {
+  for (const part of key.split(".")) {
     if (cur && typeof cur === "object" && part in (cur as Record<string, unknown>)) {
       cur = (cur as Record<string, unknown>)[part];
     } else {
@@ -90,7 +85,7 @@ export function ChiffresCles() {
           })}
         </div>
         <p className="mt-10 text-center text-sm text-creme/60">
-          Un aperçu en temps réel de l'activité du réseau ABS en Haute-Vienne, pour l'année en cours.
+          Un aperçu en temps réel de l'activité du réseau ABS en Haute-Vienne.
           <br />
           *dans le cadre d'un hébergement familial nous comptabilisons une nuitée pour l'ensemble de la famille.
         </p>

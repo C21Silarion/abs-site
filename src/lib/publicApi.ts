@@ -48,6 +48,8 @@ export interface PublicStats {
   personnesHebergees: PersonSplit;
   /** Hébergeurs ABS hébergeant actuellement (snapshot, pas un cumul). */
   hebergeursOccupes: number;
+  /** Nuitées ABS des 12 derniers mois glissants. */
+  nuitees12Mois: number;
   years: number[];
   total: ScopeStats;
   parAnnee: Record<string, ScopeStats>;
