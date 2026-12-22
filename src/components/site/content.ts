@@ -194,9 +194,6 @@ export const footer = {
     adhesion: "https://www.helloasso.com/beta/associations/accueil-bienveillant-et-solidaire-en-haute-vienne/adhesions/adhesion2026",
     don: `${HELLOASSO_ORG}/formulaires/1`,
   },
-  // Formulaire d'inscription newsletter hébergé par Brevo (POST direct, pas de clé).
-  newsletterAction:
-    "https://eeec61fc.sibforms.com/serve/MUIFAHr-pGrUCOA0nhIyhAT1m3I6YqMgc9RP2jDqZrSuWl_6tsKBJ4E6EYId0bJS_5tNclWn6RBQKOYPUqptfPbx7sGC_PznSwrFmpyp0iTi7uVHsj5cmjmFoW4ohlV2oBgaaO50FazFKXjEE8bAD7faVX_Euq25TVU1KRQjqc8aHzT7Nu4AjW7qjqq76md7KvxagI-JuZBVFukM",
   contact: {
     email: "contact@abs87.org",
     telephone: "07 43 34 09 98",
@@ -265,6 +262,10 @@ export const seo = {
     title: "Orienter une personne ou une famille — ABS Limoges",
     description:
       "Vous accompagnez une personne ou une famille qui va se retrouver sans hébergement ? Transmettez sa situation à l'association ABS.",
+  },
+  newsletter: {
+    title: "Inscription à la newsletter — ABS Limoges",
+    description: "Confirmation de votre inscription aux nouvelles de l'association ABS.",
   },
   viePrivee: {
     title: "Protection des données personnelles — ABS Limoges",

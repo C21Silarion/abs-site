@@ -157,5 +157,6 @@ rendu en JSX pour un script tiers.
 
 ## À faire / en attente
 
+- **Newsletter** (pied de page, `components/site/forms/NewsletterForm.tsx`) : email + prénom/nom facultatifs → `POST /api/public/newsletter` (backend abs-app) qui envoie un email de **double opt-in Brevo** ; le lien ramène sur `/newsletter/confirmee` (`pages/NewsletterConfirmee.tsx`, non indexée, jeton chiffré retiré de l'URL) qui appelle `/api/public/newsletter/confirmer` → inscription dans Dolibarr. Plus de formulaire hébergé par Brevo (sibforms).
 - Intégrations réelles restantes : HelloAsso (dons/adhésions), embeds vidéo.
 - Vraies photos traitées en bichromie/tramées, vrais PDF de ressources.

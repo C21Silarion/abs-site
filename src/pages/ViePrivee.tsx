@@ -79,7 +79,7 @@ export default function ViePrivee() {
             <h2 className="mb-2 font-display text-lg text-aubergine">Prestataires techniques</h2>
             <p>
               Notre hébergeur <strong>OVH</strong> (France/UE), notre service d'envoi d'emails{" "}
-              <strong>Brevo</strong> (pour les bénévoles), et des services de cartographie{" "}
+              <strong>Brevo</strong> (emails des bénévoles et newsletter), et des services de cartographie{" "}
               <strong>OpenStreetMap/OSRM</strong> (pour calculer des trajets à partir d'adresses).
               Nos outils de gestion (dont notre logiciel de gestion associative et comptable,{" "}
               <strong>Dolibarr</strong>) sont installés sur nos propres serveurs : vos données
@@ -137,6 +137,16 @@ export default function ViePrivee() {
             <h2 className="mb-2 font-display text-base text-aubergine">Informations par formulaire</h2>
 
             <div className="space-y-4">
+              <div>
+                <p className="font-medium text-aubergine">Newsletter</p>
+                <p>
+                  Email (prénom et nom facultatifs), sur votre <strong>consentement</strong>, confirmé par un
+                  lien envoyé par email. Enregistré dans notre fichier d'adhérents et de contacts (Dolibarr) et
+                  chez Brevo pour l'envoi. Désinscription en un clic dans chaque email, ou sur simple demande.
+                  Conservation : jusqu'à votre désinscription.
+                </p>
+              </div>
+
               <div>
                 <p className="font-medium text-aubergine">Candidature bénévole</p>
                 <p>

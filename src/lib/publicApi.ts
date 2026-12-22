@@ -90,6 +90,24 @@ async function postPublic(path: string, payload: Record<string, unknown>, formTo
   }
 }
 
+/** Inscription à la newsletter : envoie l'email de confirmation (double opt-in). */
+export function submitPublicNewsletter(payload: { email: string; prenom: string; nom: string; hp: string }, formToken: string): Promise<void> {
+  return postPublic("newsletter", payload, formToken);
+}
+
+/** Lien de confirmation cliqué (page /newsletter/confirmee) ; lève une erreur si invalide ou expiré. */
+export async function confirmerNewsletter(t: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/public/newsletter/confirmer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ t }),
+  });
+  if (!res.ok) {
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(data.error ?? `Erreur ${res.status}`);
+  }
+}
+
 /** Candidature bénévole — sans cookie de session. */
 export function submitPublicBenevole(payload: Record<string, unknown>, formToken: string): Promise<void> {
   return postPublic("benevole", payload, formToken);

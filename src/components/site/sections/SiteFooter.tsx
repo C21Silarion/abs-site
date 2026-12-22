@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { Mail, Phone, MapPin, Heart, HeartHandshake } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/site/brand/Logo";
 import { PaperButton } from "@/components/site/ui/PaperButton";
 import { footer } from "@/components/site/content";
+import { NewsletterForm } from "@/components/site/forms/NewsletterForm";
 
 /* lucide v1 ne fournit plus les icônes de marque : on les dessine en inline. */
 function InstagramIcon({ className }: { className?: string }) {
@@ -48,7 +48,6 @@ const FOOTER_TORN_EDGE: React.CSSProperties = {
 };
 
 export function SiteFooter() {
-  const [newsletterDone, setNewsletterDone] = useState(false);
   return (
     <footer className="bg-aubergine text-creme" style={FOOTER_TORN_EDGE}>
       {/* Bandeau soutien / HelloAsso */}
@@ -104,50 +103,10 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Newsletter — POST direct vers le formulaire Brevo, dans un iframe
-              caché pour rester sur le site. Honeypot Brevo `email_address_check`
-              conservé (doit rester vide). */}
+          {/* Newsletter — double opt-in Brevo via le serveur de l'app */}
           <div>
             <h3 className="font-display text-xl text-creme">Rester informé·e</h3>
-            {newsletterDone ? (
-              <p className="mt-4 text-sm text-creme/80">
-                Merci ! Votre inscription est prise en compte. Pensez à valider
-                l'email de confirmation si on vous le demande.
-              </p>
-            ) : (
-              <>
-                <p className="mt-4 text-sm text-creme/70">
-                  Recevez nos nouvelles par courriel.
-                </p>
-                <form
-                  action={footer.newsletterAction}
-                  method="POST"
-                  target="brevo-newsletter"
-                  onSubmit={() => {
-                    // Laisser la soumission native (POST vers l'iframe Brevo)
-                    // s'effectuer AVANT de démonter le formulaire ; sinon le
-                    // navigateur l'annule (« form is not connected »).
-                    window.setTimeout(() => setNewsletterDone(true), 0);
-                  }}
-                  className="mt-4 flex items-center gap-2"
-                >
-                  <input
-                    type="email"
-                    name="EMAIL"
-                    required
-                    autoComplete="email"
-                    placeholder="vous@exemple.fr"
-                    className="h-11 w-full rounded-lg border border-creme/20 bg-creme/5 px-3 text-creme placeholder:text-creme/40"
-                  />
-                  {/* Honeypot Brevo — doit rester vide */}
-                  <input type="text" name="email_address_check" defaultValue="" tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" />
-                  <input type="hidden" name="locale" value="fr" />
-                  <PaperButton variant="warmSmall" type="submit" className="h-11 px-6 text-base">
-                    OK
-                  </PaperButton>
-                </form>
-              </>
-            )}
+            <NewsletterForm />
           </div>
 
           {/* Réseaux sociaux */}
@@ -198,7 +157,6 @@ export function SiteFooter() {
 
       {/* Cible cachée pour la soumission du formulaire newsletter Brevo
           (évite de quitter le site). */}
-      <iframe name="brevo-newsletter" title="Inscription newsletter" className="hidden" />
     </footer>
   );
 }
